@@ -91,3 +91,45 @@ a.spot{padding:12px 16px 4px}a.spot:hover svg,a.spot:focus-visible svg,.found sv
 button.u{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 @media(max-width:640px){.start{left:15%}.posts{left:24%}.match{left:76%}.home{left:82%}.cat{left:50%;top:196px;width:96px}.cat img{height:82px}}
 @media(prefers-reduced-motion:reduce){.cat{transition:none}}
+
+/* the pen cup */
+.cup[hidden]{display:none}
+.cup{position:fixed;z-index:20;right:12px;bottom:0;width:176px;height:196px;pointer-events:none;user-select:none;-webkit-user-select:none}
+.cup button{pointer-events:auto}
+.pen,.mug{position:absolute;padding:0;border:0;background:none;cursor:pointer;color:inherit}
+.pen{left:var(--x);bottom:12px;width:40px;height:170px;transform:rotate(var(--r));transform-origin:50% 100%;transition:transform .28s cubic-bezier(.3,1.6,.5,1),opacity .15s}
+.pen:hover,.pen:focus-visible{transform:rotate(var(--r)) translateY(-16px)}
+.cup svg,.held svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.pupils{fill:var(--ink);stroke:none;transform:translate(var(--ex,0),var(--ey,0));transition:transform .08s}
+.eyes{transform-box:fill-box;transform-origin:center;transition:transform .2s}
+.asleep .eyes{transform:scaleY(.12)}
+.pen.out{opacity:0;pointer-events:none;transform:rotate(var(--r)) translateY(-60px)}
+[data-pen] .pen:not(.out):not(:hover){transform:rotate(calc(var(--r) - 4deg)) translateY(-5px)}
+.mug{left:22px;bottom:-4px;width:132px;height:92px}
+.mug i{position:absolute;inset:36px 0 auto;text-align:center;font:500 23px/24px Caveat,cursive}
+.talk{position:absolute;right:0;bottom:202px;width:max-content;max-width:232px;padding:6px 12px;background:#fffef9;border:1.5px solid var(--ink);border-radius:14px 14px 3px 14px;font:500 23px/27px Caveat,cursive;opacity:0;transform:translateY(8px);transition:.2s;visibility:hidden}
+.talk.on{opacity:1;transform:none;visibility:visible}
+.talk .u{margin:0;color:var(--blue);font:inherit}
+.held{position:fixed;z-index:30;left:-20px;top:-168px;width:40px;height:170px;pointer-events:none}
+.held svg{transform:rotate(32deg) scale(.86);transform-origin:50% 99%}
+.held.away{opacity:0}.held.warm svg{animation:warm .28s infinite}
+@keyframes warm{0%,100%{transform:rotate(28deg) scale(.86)}50%{transform:rotate(37deg) scale(.9)}}
+@media(hover:hover){[data-pen] body,[data-pen] main *{cursor:none}}
+[data-pen] a{-webkit-user-drag:none}
+[data-pen=blue] body{touch-action:pinch-zoom}
+::highlight(live-yellow){background-color:#fff0b0}
+::highlight(live-red){background-color:#f7d6d2}
+::highlight(pen-yellow){background-color:#ffe680}
+::highlight(pen-red){text-decoration:line-through 2px #a33a3a;color:#5e5a4e}
+.doodles{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:5}
+.doodles path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.margin-note{position:absolute;left:calc(100% + 4px);width:176px;font:500 24px/32px Caveat,cursive;color:var(--blue);animation:write .8s both}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -10px 0 0)}}
+.margin-note.slip{position:fixed;z-index:19;left:18px;bottom:18px;width:auto;max-width:calc(100vw - 160px);padding:8px 14px;background:#fffef9;border:1.5px solid var(--ink);border-radius:3px;visibility:hidden}
+.margin-note.slip.now{animation:write .6s both,gone .3s 6s forwards;visibility:visible}
+.margin-note.slip:after{content:attr(data-count);display:block;color:var(--soft);font-size:20px;line-height:24px}
+@keyframes gone{to{opacity:0;visibility:hidden}}
+@media(max-width:1190px){.cup{right:10px;transform:scale(.72);transform-origin:100% 100%}body:has(.cup) .col{padding-bottom:192px}}
+@media(max-width:640px){.cup{right:2px;bottom:-34px;transform:scale(.6)}.talk{max-width:300px;font-size:30px;line-height:34px}}
+@media(prefers-reduced-motion:reduce){.pen,.eyes,.pupils,.talk{transition:none}.margin-note,.margin-note.slip.now,.held.warm svg{animation:none}}
+@media print{.cup,.doodles{display:none}}

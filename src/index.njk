@@ -10,6 +10,14 @@ made:
   - { when: Jul 2025, name: MailGlider, what: a library of email templates, url: "https://www.mailglider.com/" }
   - { when: Mar 2025, name: logtohtml, what: a console for devices without one, url: "https://github.com/singhkunal2050/logtohtml" }
   - { when: "2023", name: Freddy Copilot, what: an AI assistant inside VS Code, url: "https://marketplace.visualstudio.com/items?itemName=FreshworksMarketplace.freddy-copilot" }
+# Highlight one of these phrases with the yellow pen and the note appears in the margin
+secrets:
+  - { find: rough ideas, note: "start with the ugly first draft. always." }
+  - { find: "3,000+ brands", note: "I hardened its security and automated the releases." }
+  - { find: Parallel agents, note: "each agent gets its own branch. I review and merge." }
+  - { find: Blog MCP server, note: "so Claude can write in this notebook too." }
+  - { find: Freddy Copilot, note: "shown at Freshworks Dev Summit 2023." }
+  - { find: the cat, note: "most late-night debugging ends with a cat on my lap." }
 ---
   <section class="intro">
     <figure class="me"><img src="/img/home/photo.jpg" width="640" height="640" alt="Kunal Singh, smiling, in glasses"></figure>
@@ -56,3 +64,5 @@ made:
       {%- endfor %}
     </div>
   </section>
+
+{% include "pens.njk" %}
