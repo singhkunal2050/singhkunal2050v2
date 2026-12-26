@@ -1,0 +1,20 @@
+---
+title: Taste, Kunal Singh
+description: What Kunal Singh reads, plays and listens to.
+layout: page.njk
+---
+<section class="intro">
+  <h1>View source</h1>
+  <p class="hand blue">what goes into me</p>
+  <p class="gap">I’ve always been curious about what people read, play and listen to. It tells you a lot about them. Here’s mine.</p>
+</section>
+{%- for group in taste %}
+<section>
+  <h2>{{ group.name }}</h2>
+  <ul>
+    {%- for item in group.items %}
+    <li>{% if item.tag %}<time>{{ item.tag | lower }}</time>{% endif %}<b>{{ item.title }}</b> <span class="soft">{{ item.by or item.why }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}

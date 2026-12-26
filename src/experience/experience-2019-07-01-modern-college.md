@@ -12,5 +12,6 @@ achievements:
   - Taught and assisted with C, C++, PSQL, HTML, CSS, and JavaScript in daily lab sessions.
 tags:
   - experience
+teaching: true
 ---
 

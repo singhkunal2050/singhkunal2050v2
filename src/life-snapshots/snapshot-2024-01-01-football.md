@@ -5,5 +5,7 @@ description: Football keeps me honest about teamwork, feedback, and getting bett
 order: 1
 tags:
   - life-snapshots
+thumb: /img/home/football.jpg
+onHome: true
 ---
 

@@ -1,0 +1,15 @@
+{# The pen cup. Each pen is a small character; pens.js makes them work on the page. #}
+{% macro eyes(y, brows, mouth) %}
+<g class="face"><g class="eyes"><circle cx="14" cy="{{ y }}" r="5" fill="#fff"/><circle cx="26" cy="{{ y }}" r="5" fill="#fff"/><g class="pupils"><circle cx="14" cy="{{ y }}" r="2.2"/><circle cx="26" cy="{{ y }}" r="2.2"/></g></g>{% if brows %}<path d="{{ brows }}"/>{% endif %}<path d="{{ mouth }}"/></g>
+{% endmacro %}
+<div class="cup" id="cup" hidden>
+  <p class="talk" id="talk" role="status"></p>
+  <button class="pen" data-pen="blue" style="--x:35px;--r:-8deg" aria-pressed="false" aria-label="Blue pen: draw on the page"><svg viewBox="0 0 40 170"><path fill="#2f5fe0" d="M9 14c0-9 22-9 22 0v104H9z"/><path fill="#fcfbf7" d="M9 118h22l-7 32h-8z"/><path fill="#2f5fe0" d="M16 150h8l-4 17z"/><path d="M31 18c5 0 5 2 5 6v26"/>{{ eyes(38, '', 'M17 50c2 2 4 2 6 0') }}</svg></button>
+  <button class="pen" data-pen="yellow" style="--x:59px;--r:-3deg" aria-pressed="false" aria-label="Yellow highlighter: highlight words"><svg viewBox="0 0 40 170"><path fill="#ffdf57" d="M4 14c0-6 32-6 32 0v100H4z"/><path fill="#fcfbf7" d="M4 114h32l-6 22H10z"/><path fill="#ffdf57" d="M12 136h16v18l-14 13z"/>{{ eyes(36, 'M9 26l7-2M31 26l-7-2', 'M14 47c2 7 10 7 12 0z') }}</svg></button>
+  <button class="pen" data-pen="red" style="--x:82px;--r:3deg" aria-pressed="false" aria-label="Red pen: cross words out"><svg viewBox="0 0 40 170"><path fill="#d8483f" d="M8 12h24v106H8z"/><path fill="#fcfbf7" d="M8 118h24l-8 32h-8z"/><path fill="#d8483f" d="M16 150h8l-4 17z"/><path d="M8 22h24"/>{{ eyes(42, 'M8 33l9 5M32 33l-9 5', 'M16 56c2-3 6-3 8 0') }}</svg></button>
+  <button class="pen" data-pen="eraser" style="--x:101px;--r:8deg" aria-pressed="false" aria-label="Eraser: rub marks out"><svg viewBox="0 0 40 170"><path fill="#f4a9b4" d="M6 32c0-8 28-8 28 0v124c0 14-28 14-28 0z"/><path fill="#fcfbf7" d="M6 80h28v48H6z"/>{{ eyes(50, 'M9 41l6-3M31 41l-6-3', 'M15 63l2.500-2 2.500 2 2.500-2 2.500 2') }}</svg></button>
+  <button class="mug" id="mug" type="button" aria-label="Put the pen back"><svg viewBox="0 0 132 92" aria-hidden="true"><path fill="#fffef9" d="M5 5c40 2 82 1 122-1-2 30-4 58-8 85-36 2-71 1-106 0C9 61 7 33 5 5z"/><path d="M8 16c39 2 77 1 117-1"/></svg><i id="mugsay">borrow one</i></button>
+</div>
+<svg class="doodles" id="doodles" aria-hidden="true"></svg>
+<script type="application/json" id="secrets">{{ secrets | dump | replace("<", "\\u003c") | safe }}</script>
+<script defer src="/js/pens.js"></script>

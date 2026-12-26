@@ -1,0 +1,25 @@
+---
+title: Are you lost? Kunal Singh
+description: This page doesn’t exist, but you can draw your way out.
+permalink: 404.html
+layout: page.njk
+eleventyExcludeFromCollections: true
+---
+<section class="intro lost">
+  <h1>Are you lost?</h1>
+  <p class="hand blue">this page is empty</p>
+  <p class="gap" id="wanted">There’s nothing at this address.</p>
+
+  <p class="hand blue gap" id="say" role="status">Pick a way out.</p>
+  <div class="map" id="map">
+    <svg id="ink" aria-hidden="true"></svg>
+    <span class="spot start" id="start"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 8c8 7 17 16 26 25M32 6C25 15 15 25 8 34"/></svg><i>you are here</i></span>
+    <a class="spot posts" href="/blogs/" data-say="Good choice. There are {{ collections.post | length }} of them."><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 11c11-2 23-1 34-2 1 13 0 27 1 40-11 1-23 0-34 2-1-13 0-27-1-40zM12 17c-1 13 0 26 0 39 11 0 23-1 34-1M25 21c6 0 12-1 18-1M25 30c6 0 12 0 18-1M26 39c4 0 7 0 11-1"/></svg><i>the blog</i></a>
+    <a class="spot match" id="match" href="/projects/" data-say="Off you go."><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 25c15-1 31 0 46-2 1 10 0 20 1 31-16 1-31 0-46 1-1-10 0-20-1-30zM24 24c0-5-1-9 1-12 5-1 10-1 14 0 1 4 1 7 1 11M9 38c16 1 31 0 46-1"/></svg><i>things I made</i></a>
+    <a class="spot home" href="/" data-say="Home it is."><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 32C15 25 24 16 32 8c8 8 17 16 27 23M13 28c1 9 0 19 1 28 12 0 24 1 37-1 0-9 1-18 0-28M27 55c0-6-1-12 0-17 4-1 7-1 10 0 1 6 0 11 0 17"/></svg><i>home</i></a>
+    <figure class="spot cat" id="cat"><img src="/img/home/dukku.jpg" width="480" height="600" draggable="false" alt="Kunal’s cat, curled up on a blanket"></figure>
+  </div>
+  <p><button class="u" id="again" type="button" hidden>Rub it out</button></p>
+</section>
+<script type="application/json" id="pages">[{% for p in collections.post %}{{ [p.url, p.data.title] | dump | replace("<", "\\u003c") | safe }},{% endfor %}{% for p in collections.snippet %}{{ [p.url, p.data.title] | dump | replace("<", "\\u003c") | safe }},{% endfor %}["/projects/","Things I made"],["/taste/","View source"],["/about/","About me"],["/blogs/","All posts"],["/snippets/","Snippets"]]</script>
+<script defer src="/js/lost.js"></script>
