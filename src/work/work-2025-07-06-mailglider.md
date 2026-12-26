@@ -13,4 +13,5 @@ tags:
   - tailwind
 image: /img/post/mailglider.png
 imageAlt: MailGlider
+summary: Thousands of professionally designed email templates.
 ---

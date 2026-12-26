@@ -16,4 +16,7 @@ tags:
 image: /img/post/findlings.jpg
 video: /img/post/findlings.mp4
 imageAlt: Findlings, a collectible sticker book for the odd little things you find
+spot: lead
+context: Side project, 2026
+summary: My own AI product. Snap an odd little thing you found, and AI cuts it out and gives it a name, a personality and a rarity.
 ---

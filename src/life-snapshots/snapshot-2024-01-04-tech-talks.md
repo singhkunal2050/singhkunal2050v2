@@ -5,5 +5,7 @@ description: I like turning hard‑won lessons into talks and demos — recently
 order: 4
 tags:
   - life-snapshots
+thumb: /img/home/tech-talk.jpg
+onHome: true
 ---
 

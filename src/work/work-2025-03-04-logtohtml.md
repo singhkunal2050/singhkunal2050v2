@@ -12,4 +12,5 @@ tags:
 image: /img/post/logtohtml.png
 imageAlt: logtohtml - A lightweight JavaScript utility that adds a dynamic log
   window to your application
+summary: A browser console for devices that don’t have one. Open source.
 ---

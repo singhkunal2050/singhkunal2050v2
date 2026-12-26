@@ -1,136 +1,90 @@
 ---
-title: About
-layout: 'base.njk'
-eleventyExcludeFromCollections: true
+title: About Kunal Singh
+description: Kunal Singh is a Staff Software Engineer who believes in ugly first drafts, first principles, and knowing what not to build.
+layout: 'home.njk'
+# What I choose (lit), over what I leave in the shadow (dim)
+choices:
+  - lit: A foolish learner
+    dim: a pretentious expert
+  - lit: An ugly first draft
+    dim: a perfect plan
+  - lit: Knowing what not to build
+    dim: building everything
+  - lit: First principles
+    dim: “we’ve always done it this way”
+  - lit: Simple enough to scale
+    dim: clever
+  - lit: The oil between teams
+    dim: one more gear
+  - lit: Going first
+    dim: giving orders
 ---
+<canvas id="light" aria-hidden="true"></canvas>
+<div id="lamp" aria-hidden="true"></div>
+<div id="page">
+
+<div id="hero" class="short">
+  {% include "lamp-nav.njk" %}
+  <div class="wrap top">
+    <div>
+      <h1 data-t>Hi, I’m <em>Kunal</em></h1>
+      <p class="line">I started out freelancing and teaching programming labs. Since then I’ve built an AI assistant for developers, worked on an SDK used by 3,000+ brands, and joined Zendesk as a Staff engineer.</p>
+      <p class="line">I still build my own things after hours.</p>
+    </div>
+    <div class="pic"><img class="face" data-r src="/img/home/photo.jpg" width="640" height="640" alt="Kunal Singh, smiling, in glasses"></div>
+  </div>
+  {% include "lamp-cord.njk" %}
+</div>
 
 <main>
+<section class="wrap">
+  <h2 data-t>What I <em>choose</em></h2>
+  <ul class="choices">
+    {%- for c in choices %}
+    <li><p class="yes" data-t>{{ c.lit }}</p><p class="no">over {{ c.dim }}</p></li>
+    {%- endfor %}
+  </ul>
+</section>
 
-  <!-- About Hero (Personal / Sales) -->
-  <section class="about-hero">  
-    <div class="about-hero-container container">
-      <div class="about-hero-content">
-        <p class="about-hero-title">
-          Staff engineer, frontend systems, builder/tinkerer.
-        </p>
-        <p class="about-hero-lead">
-          I help products go from <span class="rainbow">0 → 1</span> to <span class="rainbow">1 → 100</span>.
-        </p>
-        <p style="margin: 0 0 20px; line-height: 1.5; font-weight: 300;">
-          I specialise in frontend systems and product engineering — taking ideas from sketch to reliable,
-          scalable experiences. I've built both developer-facing products (SDKs, tools, and platforms) and
-          B2B SaaS platforms with customer-facing interfaces used by thousands of teams. I care about
-          the whole journey: discovery, first ship, and the unglamorous scaling work that comes after.
-        </p>
-        <div style="margin-top: 10px;">
-          <a href="https://linkedin.com/in/singhkunal2050" target="_blank" class="btn btn-primary">Let's Work Together</a>
-        </div>
-      </div>
-      <div class="about-hero-image">
-        {# Static image on load, swapped to a GIF on hover via JS #}
-        <img
-          src="{{ '/img/kunal/photo.png' | url }}"
-          data-static-src="{{ '/img/kunal/photo.png' | url }}"
-          data-hover-src="{{ 'https://media.tenor.com/rMxNr07CxSMAAAAM/cat-crazy-cat.gif  ' | url }}"
-          alt="Kunal Singh | singhkunal2050">
-      </div>
-    </div>
-  </section>
+<section class="wrap">
+  <h2 data-t>The <em>work</em> so far</h2>
+  <ol class="track">
+    {%- for job in collections.experience | reverse %}{% if job.data.summary %}
+    <li>
+      <div><p class="ctx">{{ job.data | formatDateRange }}</p><h3>{{ job.data.company }}</h3><p>{{ job.data.title }}</p></div>
+      {%- if job.data.is_current %}
+      <p>{{ job.data.summary }}</p>
+      {%- else %}
+      <ul>{% for item in job.data.achievements %}<li>{{ item }}</li>{% endfor %}</ul>
+      {%- endif %}
+    </li>
+    {%- endif %}{% endfor %}
+    {%- for job in collections.experience | reverse %}{% if not job.data.summary and not job.data.teaching %}
+    <li class="early"><div><p class="ctx">{{ job.data | formatDateRange }}</p></div><p><b>{{ job.data.title }}</b>{% if job.data.company != 'Self Employed' %}, {{ job.data.company }}{% endif %}</p></li>
+    {%- endif %}{% endfor %}
+  </ol>
+</section>
 
-  <!-- Career Journey -->
-  <section class="about-journey">
-    <div class="container">
-      <h2 class="head_text" style="text-align: center; padding-bottom: 30px;">
-        Career <span class="rainbow head_text">Journey</span>
-      </h2>
+<section class="wrap">
+  <h2 data-t>Where it <em>started</em></h2>
+  <p class="big">Before the job titles, I was teaching programming labs, representing my class, and competing in programming, projects and presenting. I won 9+ of those competitions.</p>
+</section>
 
-      <div class="about-journey-list">
-        {%- for experience in collections.experience | reverse -%}
-        <article class="about-journey-item">
-          <div class="about-journey-card">
-            <img src="{{ experience.data.logo | url }}" alt="{{ experience.data.company }} logo" class="about-journey-logo">
-            <h3 class="subhead_text">{{ experience.data.title }}</h3>
-            <p><strong>{{ experience.data.company }} · {{ experience.data | formatDateRange }} · {{ experience.data.location }}{% if experience.data.work_type %} ({{ experience.data.work_type }}){% endif %}</strong></p>
-            {% if experience.data.description %}
-            <p>{{ experience.data.description }}</p>
-            {% endif %}
-            {% if experience.data.achievements %}
-            <ul>
-              {%- for achievement in experience.data.achievements -%}
-              <li>{{ achievement }}</li>
-              {%- endfor -%}
-            </ul>
-            {% endif %}
-          </div>
-        </article>
-        {%- endfor -%}
-      </div>
-    </div>
-  </section>
-
-  <!-- Life Snapshots Gallery -->
-  <section class="about-life">
-    <div class="container">
-      <h2 class="head_text" style="text-align: center; padding-bottom: 30px;">
-        Life <span class="rainbow head_text">Snapshots</span>
-      </h2>
-
-      <div class="about-life-board">
-        {%- for snapshot in collections["life-snapshots"] | sortByOrder -%}
-        <article class="about-life-card">
-          <div class="about-life-pin">
-            <span class="about-life-pin-head"></span>
-            <figure>
-              <img src="{{ snapshot.data.image | url }}" alt="{{ snapshot.data.caption }}">
-              <figcaption>{{ snapshot.data.caption }}</figcaption>
-            </figure>
-            <p>
-              {{ snapshot.data.description }}
-            </p>
-          </div>
-        </article>
-        {%- endfor -%}
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Beyond the Code -->
-  <section class="about-beyond-code">
-    <div class="container">
-      <h2 class="head_text" style="text-align: center; padding-bottom: 30px;">
-        Beyond the <span class="rainbow head_text">Code</span>
-      </h2>
-      <p style="max-width: 720px; margin: 0 auto 10px;">
-        Outside of work, I enjoy experimenting with side projects, writing about engineering,
-        and speaking at meetups. I like taking things I’ve learned in real projects and
-        turning them into talks, blog posts, or tools that others can pick up quickly.
-      </p>
-      <p style="max-width: 720px; margin: 0 auto;">
-        You’ll often find me tinkering with new frameworks, improving my dev environment,
-        or helping friends and peers debug their apps and workflows.
-      </p>
-    </div>
-  </section>
-
-  <!-- Closing CTA -->
-  <section class="about-cta">
-    <div class="container" style="text-align: center; padding: 40px 0;">
-      <h2 class="head_text" style="margin-bottom: 10px;">
-        Interested in <span class="rainbow head_text">working together</span>?
-      </h2>
-      <p style="max-width: 640px; margin: 0 auto 20px;">
-        If you’re building developer tools, SaaS products, or customer‑facing web experiences
-        and need someone who can own both the frontend and the delivery pipeline,
-        I’d love to chat.
-      </p>
-      <div>
-        <a href="https://www.linkedin.com/in/singhkunal2050" target="_blank" class="btn btn-primary">
-          Say hi on LinkedIn
-        </a>
-
-      </div>
-    </div>
-  </section>
-
+<section class="wrap">
+  <h2 data-t>Off the <em>clock</em></h2>
+  <div class="pins six">
+    {%- for snap in collections['life-snapshots'] | sortByOrder %}
+    <figure class="pin" style="--r:{% if loop.index is odd %}-1.6deg{% else %}1.8deg{% endif %}"><img data-s src="{{ snap.data.thumb or snap.data.image }}" width="480" height="600" loading="lazy" alt="{{ snap.data.caption }}"><figcaption>{{ snap.data.description }}</figcaption></figure>
+    {%- endfor %}
+  </div>
+  <a class="more" href="/taste">See what I read, play and listen to</a>
+</section>
 </main>
+
+<section id="hello" class="wrap">
+  <h2 data-t>Let’s build something <em>worth building</em></h2>
+  <div class="go"><a class="btn p" data-s href="https://www.linkedin.com/in/singhkunal2050">Let’s talk on LinkedIn</a></div>
+  <footer class="foot"><a href="/">Back to the homepage</a><a href="https://github.com/singhkunal2050/singhkunal2050v2/issues/new">Found a bug? Tell me</a></footer>
+</section>
+
+</div>

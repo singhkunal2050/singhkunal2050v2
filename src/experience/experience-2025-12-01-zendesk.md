@@ -13,4 +13,5 @@ achievements:
   - Working on Strategic Integrations team to enhance Zendesk's ecosystem connectivity
   - Building scalable integration solutions for enterprise customers
   - Contributing to architectural decisions for integration frameworks
+summary: Strategic integrations that connect Zendesk with enterprise systems and third-party apps.
 ---

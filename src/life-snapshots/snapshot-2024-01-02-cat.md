@@ -5,5 +5,7 @@ description: Most late‑night debugging sessions end here — with a cat on my 
 order: 2
 tags:
   - life-snapshots
+thumb: /img/home/dukku.jpg
+onHome: true
 ---
 

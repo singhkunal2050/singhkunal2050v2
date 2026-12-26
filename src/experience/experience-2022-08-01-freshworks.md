@@ -14,5 +14,6 @@ achievements:
   - Won a company hackathon for a major FDK CLI feature and received 8+ recognitions in 12 months.
 tags:
   - experience
+summary: Developer platform and marketplace. Won a company hackathon for a major FDK CLI feature.
 ---
 

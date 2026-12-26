@@ -176,6 +176,26 @@
   --accent-blue: hsl(200, 80%, 60%);
 }
 
+.noir-theme,#noir-theme {
+  --background: hsl(0, 0%, 1%);
+  --dark2: hsla(0, 0%, 9%, 0.8);
+  --background-light: hsl(0, 0%, 5%);
+  --background-o-500: hsla(0, 0%, 1%, 0.827);
+  --primary-color: hsl(0, 0%, 90%);
+  --primary-color-800: hsl(0, 0%, 20%);
+  --primary-color-500: hsl(0, 0%, 78%);
+  --primary-color-300: hsl(0, 0%, 100%);
+  --secondary-color: hsl(0, 0%, 55%);
+  --secondary-color-o-100: hsla(0, 0%, 100%, 0.12);
+  --font-col1: hsl(0, 0%, 96%);
+  --font-col1-o-100: hsla(0, 0%, 96%, 0.15);
+  --head-color: hsl(0, 0%, 100%);
+  --card-hover: hsl(0, 0%, 7%);
+  --code-block: hsl(0, 0%, 12%);
+  --blog-hover: hsl(0, 0%, 9%);
+  --hightlight: black;
+}
+
 
 // document.querySelector(':root').style.setProperty('--primary-color', 'red')
 

@@ -35,6 +35,12 @@ collections:
       - { label : "Tags" , name : "tags" , widget : "list" , default : ["work"] }
       - { label : "Featured Image" , name : "image" , widget : "image" }
       - { label : "Image Caption" , name : "imageAlt" , widget : "string" }
+      - { label : "Homepage spot" , name : "spot" , widget : "select" , options: ["lead", "stat", "feature"] , required: false }
+      - { label : "Homepage summary" , name : "summary" , widget : "string" , required: false }
+      - { label : "Homepage context" , name : "context" , widget : "string" , required: false }
+      - { label : "Homepage number (stat spot)" , name : "stat" , widget : "string" , required: false }
+      - { label : "Homepage image" , name : "thumb" , widget : "string" , required: false }
+      - { label : "Preview video" , name : "video" , widget : "string" , required: false }
 
   - name: "snippet"
     label: "Snippet"
@@ -67,6 +73,7 @@ collections:
       - { label : "Location" , name : "location" , widget : "string" }
       - { label : "Work Type" , name : "work_type" , widget : "select" , options: ["Full-time", "Part-time", "Contract", "Freelance", "Remote", "Hybrid", "On-site"] , default: "Full-time" }
       - { label : "Description" , name : "description" , widget : "text" , required: false }
+      - { label : "Homepage summary" , name : "summary" , widget : "string" , required: false }
       - { label : "Achievements" , name : "achievements" , widget : "list" , field: { label: "Achievement", name: "item", widget: "string" } }
 
   - name: "life-snapshots"
@@ -79,6 +86,8 @@ collections:
       - { label : "Caption" , name : "caption" , widget : "string" }
       - { label : "Image" , name : "image" , widget : "image" , media_folder: "public/img/kunal" , public_folder: "/img/kunal" }
       - { label : "Description" , name : "description" , widget : "text" }
+      - { label : "Homepage image" , name : "thumb" , widget : "string" , required: false }
+      - { label : "Show on homepage" , name : "onHome" , widget : "boolean" , default: false , required: false }
       - { label : "Order" , name : "order" , widget : "number" , default: 0 }
 
 
