@@ -27,6 +27,20 @@ module.exports = function(eleventyConfig) {
     return url.split("//")[1]
   });
 
+  // Notebook pages: margin dates, posts grouped by year, and a readable link
+  const inFormat = f => d => d ? DateTime.fromJSDate(new Date(d)).toFormat(f) : "";
+  eleventyConfig.addFilter( "dayMonth", inFormat("d MMM") );
+  eleventyConfig.addFilter( "monthYear", inFormat("MMM yyyy") );
+  eleventyConfig.addFilter( "host", url => new URL(url).hostname.replace("www.", "") );
+  eleventyConfig.addFilter( "byYear", function(items) {
+    const years = new Map();
+    for (const item of [...items].reverse()) {
+      const year = new Date(item.data.date).getFullYear();
+      years.set(year, [...(years.get(year) || []), item]);
+    }
+    return [...years].map(([year, items]) => ({ year, items }));
+  });
+
   // Format date range for experience - takes an experience data object
   eleventyConfig.addFilter( "formatDateRange", function(experienceData) {
     if (!experienceData || !experienceData.date_start) return "";

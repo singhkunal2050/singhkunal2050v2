@@ -1,43 +1,20 @@
 ---
-title: View source, Kunal Singh
+title: Taste, Kunal Singh
 description: What Kunal Singh reads, plays and listens to.
-layout: 'home.njk'
+layout: page.njk
 ---
-<canvas id="light" aria-hidden="true"></canvas>
-<div id="lamp" aria-hidden="true"></div>
-<div id="page">
-
-<div id="hero" class="short">
-  {% include "lamp-nav.njk" %}
-  <div class="wrap">
-    <h1 data-t>View <em>source</em></h1>
-    <p class="line">I’ve always been curious about what people read, play and listen to. It tells you a lot about them. Here’s what goes into me.</p>
-  </div>
-  {% include "lamp-cord.njk" %}
-</div>
-
-<main class="wrap taste">
-  {%- for group in taste %}
-  <section>
-    <h2 data-t>{{ group.name }}</h2>
-    <ul>
-      {%- for item in group.items %}
-      <li>
-        {%- if item.tag %}<p class="ctx">{{ item.tag }}</p>{% endif %}
-        <h3>{% if item.link %}<a href="{{ item.link }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
-        {%- if item.by %}<p class="by">{{ item.by }}</p>{% endif %}
-        {%- if item.why %}<p class="why">{{ item.why }}</p>{% endif %}
-      </li>
-      {%- endfor %}
-    </ul>
-  </section>
-  {%- endfor %}
-</main>
-
-<section id="hello" class="wrap">
-  <h2 data-t>What should I try <em>next?</em></h2>
-  <div class="go"><a class="btn p" data-s href="https://www.linkedin.com/in/singhkunal2050">Send me a recommendation</a></div>
-  <footer class="foot"><a href="/">Back to the homepage</a><a href="https://github.com/singhkunal2050/singhkunal2050v2/issues/new">Found a bug? Tell me</a></footer>
+<section class="intro">
+  <h1>View source</h1>
+  <p class="hand blue">what goes into me</p>
+  <p class="gap">I’ve always been curious about what people read, play and listen to. It tells you a lot about them. Here’s mine.</p>
 </section>
-
-</div>
+{%- for group in taste %}
+<section>
+  <h2>{{ group.name }}</h2>
+  <ul>
+    {%- for item in group.items %}
+    <li>{% if item.tag %}<time>{{ item.tag | lower }}</time>{% endif %}<b>{{ item.title }}</b> <span class="soft">{{ item.by or item.why }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}

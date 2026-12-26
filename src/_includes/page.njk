@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include "head.njk" %}
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+</head>
+<body>
+<div class="col">
+  <header>
+    <a href="/">singhkunal2050</a>
+    <nav aria-label="Main">
+      {%- for l in [['/projects/','Projects'],['/blogs/','Blog'],['/snippets/','Snippets'],['/taste/','Taste'],['/about/','About']] %}
+      <a href="{{ l[0] }}"{% if page.url == l[0] %} aria-current="page"{% endif %}>{{ l[1] }}</a>
+      {%- endfor %}
+    </nav>
+  </header>
+
+  <main>
+{{ content | safe }}
+  </main>
+
+  <footer>
+    <p class="hand blue">Building something ambitious with AI?</p>
+    <p><a class="u" href="https://www.linkedin.com/in/singhkunal2050">Let’s talk on LinkedIn</a> <a class="u" href="https://github.com/singhkunal2050">GitHub</a> <a class="u" href="https://twitter.com/singhkunal2050">X</a></p>
+  </footer>
+</div>
+<script defer src="/js/ruled.js"></script>
+<script>
+  if (window.netlifyIdentity) window.netlifyIdentity.on('init', user => {
+    if (!user) window.netlifyIdentity.on('login', () => { document.location.href = '/admin/'; });
+  });
+</script>
+</body>
+</html>

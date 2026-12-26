@@ -1,60 +1,23 @@
 ---
-title: Projects
-description: Collection of my Professional and Personal Projects .
-layout: 'base.njk'
-pagination:
-  data: collections.work
-  size: 10
-  alias: projects
+title: Projects, Kunal Singh
+description: Products, platforms and tools Kunal Singh has built, from AI side projects to a Web SDK used by 3,000+ brands.
+layout: page.njk
+order: [Findlings, CleverTap Web SDK, Freddy Copilot for Devs, MailGlider, logtohtml, Freshworks App Marketplace]
 ---
-
-<main>
-  
-  <section class="blogs-hero">
-      <h1 class="head_text" style="text-align: center; padding-bottom: 40px;">Selected <span
-          class="rainbow head_text">Projects</span></h1>
-  </section>
-
-    <section class="work container" style="padding-block:60px;">
-
-      <div class="work-container">
-
-        {%- for work in projects | reverse -%}
-        <a href="{{ work.data.workUrl | url }}" target="_blank">
-          <div class="work-card">
-            <div class="work-img">
-              {%- if work.data.video %}
-              <video src="{{ work.data.video | url }}" poster="{{ work.data.image | url }}" width="333" height="177"
-                autoplay muted loop playsinline aria-label="{{ work.data.imageAlt }}"></video>
-              {%- else %}
-              <img src="{{ work.data.image | url }}" loading="lazy" width="333" height="177"
-                alt="{{ work.data.imageAlt }}">
-              {%- endif %}
-            </div>
-            <div class="work-content">
-              <h1>{{ work.data.title }}</h1>
-              <p>{{ work.data.workUrl | urlClean }}</p>
-            </div>
-          </div>
-        </a>
-        {%- endfor -%}
-
-
-      </div>
-
-
-      <div class="pagination">
-          <p>{% if pagination.href.previous %}<a href="{{ pagination.href.previous }}"><<</a>{% else %}<<{% endif %}</p>
-      {%- for pageEntry in pagination.pages %}
-            <p><a href="{{ pagination.hrefs[ loop.index0 ] }}"{% if page.url == pagination.hrefs[ loop.index0 ] %} aria-current="page"{% endif %}> {{ loop.index }}</a></p>
-      {%- endfor %}
-          <p>{% if pagination.href.next %}<a href="{{ pagination.href.next }}">>></a>{% else %}>>{% endif %}</p>
-      </div>
-
-
-      <a target="_blank" href="http://github.com/singhkunal2050" class="btn-link">All Projects >> </a>
-
-    </section>
-
-
-</main>
+<section class="intro">
+  <h1>Things I made</h1>
+  <p class="hand blue">some at work, some after hours</p>
+</section>
+{%- for name in order %}{% for work in collections.work %}{% if work.data.title == name %}
+<section class="made">
+  {%- if work.data.video %}
+  <video class="shot" src="{{ work.data.video }}" poster="{{ work.data.image }}" width="960" height="510" autoplay muted loop playsinline aria-label="{{ work.data.imageAlt }}"></video>
+  {%- else %}
+  <img class="shot" src="{{ work.data.image }}" loading="lazy" alt="{{ work.data.imageAlt }}">
+  {%- endif %}
+  <h2><a href="{{ work.data.workUrl }}">{{ work.data.title }}</a></h2>
+  {%- if work.data.context %}<p class="red">{{ work.data.context }}</p>{% endif %}
+  <p>{% if work.data.stat %}{{ work.data.stat }} {% endif %}{{ work.data.summary }}</p>
+  <p><a class="u" href="{{ work.data.workUrl }}">{{ work.data.workUrl | host }}</a></p>
+</section>
+{%- endif %}{% endfor %}{% endfor %}

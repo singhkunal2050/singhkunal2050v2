@@ -1,62 +1,19 @@
 ---
-title: Snippets
-description: Short Snippets that I come across and find interesting
-layout: 'base.njk'
-pagination:
-  data: collections.snippet
-  size: 40
-  alias: snippets
+title: Snippets, Kunal Singh
+description: Short pieces of code Kunal Singh wants to remember.
+layout: page.njk
 ---
-
-<main>
-  
-  <section class="blogs-hero">
-    
-    <h1 class="head_text long-shadow"> <span class="head_text rainbow">Snippets</span></h1>
-
-  </section>
-
-  <section class="blog-list-section container">
-    <div class="blog-list-container ">
-
-      {%- for snippet in snippets | reverse -%}
-
-          <a href="{{ snippet.url | url }}" class="blog-link">
-          <div class="blog-card">
-              <h1 class="blog-title subhead_text">{{ snippet.data.title}}</h1>
-            <div class="blog-hashtags">
-              {% set comma = joiner() %}
-              {% for tag in snippet.data.tags -%}
-                {% if tag !== 'snippet' %}
-                  {{ comma() }}
-                  <p class="post-tag" href="#">#{{ tag }}</p>
-                {% endif %}
-              {%- endfor %}
-            </div>
-            <p class="blog-description">{{snippet.data.description}}</p>
-            <div class="blog-details">
-              {# <a href="{{ snippet.url | url }}" class="blog-link">Check Snippet </a> #}
-              <p class="blog-date">{{ snippet.data.date | postDate }}</p>
-            </div>
-          </div>
-          </a>
-
-     
-     {%- endfor -%}
- 
-
-    {# <div class="pagination">
-      <a href=""><< Previous</a><a href="">Next >> </a> 
-    </div> #}
-
-    <div class="pagination">
-        <p>{% if pagination.href.previous %}<a href="{{ pagination.href.previous }}"><<</a>{% else %}<<{% endif %}</p>
-    {%- for pageEntry in pagination.pages %}
-          <p><a href="{{ pagination.hrefs[ loop.index0 ] }}"{% if page.url == pagination.hrefs[ loop.index0 ] %} aria-current="page"{% endif %}> {{ loop.index }}</a></p>
+<section class="intro">
+  <h1>Snippets</h1>
+  <p class="hand blue">small things worth remembering</p>
+</section>
+{%- for group in collections.snippet | byYear %}
+<section>
+  <h2>{{ group.year }}</h2>
+  <ul>
+    {%- for item in group.items %}
+    <li><a href="{{ item.url }}"><time>{{ item.data.date | dayMonth }}</time>{{ item.data.title }}</a></li>
     {%- endfor %}
-        <p>{% if pagination.href.next %}<a href="{{ pagination.href.next }}">>></a>{% else %}>>{% endif %}</p>
-    </div>
-
-    </section>
-
-</main>
+  </ul>
+</section>
+{%- endfor %}

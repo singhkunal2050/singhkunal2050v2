@@ -1,5 +1,5 @@
 ---
-title: Clevertap Web SDK
+title: CleverTap Web SDK
 workUrl: https://www.npmjs.com/package/clevertap-web-sdk
 description: Clevertap Web SDK is used by over 3000 Brands across the world and
   it serves over 300M Users Monthly

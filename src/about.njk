@@ -1,90 +1,57 @@
 ---
 title: About Kunal Singh
 description: Kunal Singh is a Staff Software Engineer who believes in ugly first drafts, first principles, and knowing what not to build.
-layout: 'home.njk'
-# What I choose (lit), over what I leave in the shadow (dim)
-choices:
-  - lit: A foolish learner
-    dim: a pretentious expert
-  - lit: An ugly first draft
-    dim: a perfect plan
-  - lit: Knowing what not to build
-    dim: building everything
-  - lit: First principles
-    dim: “we’ve always done it this way”
-  - lit: Simple enough to scale
-    dim: clever
-  - lit: The oil between teams
-    dim: one more gear
-  - lit: Going first
-    dim: giving orders
+layout: page.njk
 ---
-<canvas id="light" aria-hidden="true"></canvas>
-<div id="lamp" aria-hidden="true"></div>
-<div id="page">
+<section class="intro">
+  <figure class="me"><img src="/img/home/photo.jpg" width="640" height="640" alt="Kunal Singh, smiling, in glasses"></figure>
+  <h1>Hi, I’m Kunal</h1>
+  <p class="hand blue">still curious</p>
+  <p class="gap">I started out freelancing and teaching programming labs. Since then I’ve built an AI assistant for developers, worked on an SDK used by 3,000+ brands, and joined Zendesk as a Staff engineer.</p>
+  <p class="gap">I still build my own things after hours.</p>
+</section>
 
-<div id="hero" class="short">
-  {% include "lamp-nav.njk" %}
-  <div class="wrap top">
-    <div>
-      <h1 data-t>Hi, I’m <em>Kunal</em></h1>
-      <p class="line">I started out freelancing and teaching programming labs. Since then I’ve built an AI assistant for developers, worked on an SDK used by 3,000+ brands, and joined Zendesk as a Staff engineer.</p>
-      <p class="line">I still build my own things after hours.</p>
-    </div>
-    <div class="pic"><img class="face" data-r src="/img/home/photo.jpg" width="640" height="640" alt="Kunal Singh, smiling, in glasses"></div>
-  </div>
-  {% include "lamp-cord.njk" %}
-</div>
-
-<main>
-<section class="wrap">
-  <h2 data-t>What I <em>choose</em></h2>
-  <ul class="choices">
-    {%- for c in choices %}
-    <li><p class="yes" data-t>{{ c.lit }}</p><p class="no">over {{ c.dim }}</p></li>
-    {%- endfor %}
+<section>
+  <h2>Notes to self</h2>
+  <ul>
+    <li>Be a <del>pretentious expert</del> <ins>foolish learner.</ins></li>
+    <li>Start with a <del>perfect plan</del> <ins>ugly first draft.</ins></li>
+    <li>Know what <del>to build</del> <ins>not to build.</ins></li>
+    <li>Start from <del>what everyone does</del> <ins>first principles.</ins></li>
+    <li>Make it <del>clever</del> <ins>simple, so it scales.</ins></li>
+    <li>Be <del>one more gear</del> <ins>the oil between teams.</ins></li>
+    <li>Lead by <del>giving orders</del> <ins>example.</ins></li>
   </ul>
 </section>
 
-<section class="wrap">
-  <h2 data-t>The <em>work</em> so far</h2>
-  <ol class="track">
+<section>
+  <h2>Work so far</h2>
+  <ul>
     {%- for job in collections.experience | reverse %}{% if job.data.summary %}
-    <li>
-      <div><p class="ctx">{{ job.data | formatDateRange }}</p><h3>{{ job.data.company }}</h3><p>{{ job.data.title }}</p></div>
+    <li class="job"><time>{{ job.data.date_start | monthYear }}</time><b>{{ job.data.company }}</b> <span class="soft">{{ job.data.title }}</span>
       {%- if job.data.is_current %}
       <p>{{ job.data.summary }}</p>
       {%- else %}
       <ul>{% for item in job.data.achievements %}<li>{{ item }}</li>{% endfor %}</ul>
       {%- endif %}
     </li>
+    {%- elif not job.data.teaching %}
+    <li><time>{{ job.data.date_start | monthYear }}</time>{% if job.data.company != 'Self Employed' %}<b>{{ job.data.company }}</b> <span class="soft">{{ job.data.title }}</span>{% else %}<b>Freelance</b> <span class="soft">Web Developer</span>{% endif %}</li>
     {%- endif %}{% endfor %}
-    {%- for job in collections.experience | reverse %}{% if not job.data.summary and not job.data.teaching %}
-    <li class="early"><div><p class="ctx">{{ job.data | formatDateRange }}</p></div><p><b>{{ job.data.title }}</b>{% if job.data.company != 'Self Employed' %}, {{ job.data.company }}{% endif %}</p></li>
-    {%- endif %}{% endfor %}
-  </ol>
+  </ul>
 </section>
 
-<section class="wrap">
-  <h2 data-t>Where it <em>started</em></h2>
-  <p class="big">Before the job titles, I was teaching programming labs, representing my class, and competing in programming, projects and presenting. I won 9+ of those competitions.</p>
+<section>
+  <h2>Where it started</h2>
+  <p>Before the job titles, I was teaching programming labs, representing my class, and competing in programming, projects and presenting. I won 9+ of those competitions.</p>
 </section>
 
-<section class="wrap">
-  <h2 data-t>Off the <em>clock</em></h2>
-  <div class="pins six">
+<section>
+  <h2>Off the clock</h2>
+  <div class="photos six">
     {%- for snap in collections['life-snapshots'] | sortByOrder %}
-    <figure class="pin" style="--r:{% if loop.index is odd %}-1.6deg{% else %}1.8deg{% endif %}"><img data-s src="{{ snap.data.thumb or snap.data.image }}" width="480" height="600" loading="lazy" alt="{{ snap.data.caption }}"><figcaption>{{ snap.data.description }}</figcaption></figure>
+    <figure><img src="{{ snap.data.thumb }}" width="480" height="600" loading="lazy" alt="{{ snap.data.caption }}"><figcaption>{{ snap.data.description }}</figcaption></figure>
     {%- endfor %}
   </div>
-  <a class="more" href="/taste">See what I read, play and listen to</a>
+  <p class="gap"><a class="u" href="/taste/">What I read, play and listen to</a></p>
 </section>
-</main>
-
-<section id="hello" class="wrap">
-  <h2 data-t>Let’s build something <em>worth building</em></h2>
-  <div class="go"><a class="btn p" data-s href="https://www.linkedin.com/in/singhkunal2050">Let’s talk on LinkedIn</a></div>
-  <footer class="foot"><a href="/">Back to the homepage</a><a href="https://github.com/singhkunal2050/singhkunal2050v2/issues/new">Found a bug? Tell me</a></footer>
-</section>
-
-</div>

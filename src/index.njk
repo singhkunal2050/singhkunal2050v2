@@ -1,100 +1,58 @@
 ---
 title: Kunal Singh, Staff Software Engineer
 description: Kunal Singh is a Staff Software Engineer in Pune who turns rough ideas into AI products, and makes large web platforms safer and easier to ship.
-# Posts shown on the homepage, in this order. The first one is shown large.
-picks:
-  - things-to-do-as-a-frontend-architect-a-complete-guide
-  - understanding-crdts-the-magic-behind-collaborative-editing
-  - building-a-practical-backend-error-mapper-for-frontend-applications
-  - har-files-secret-weapon-debugging-production-issues
-layout: 'home.njk'
+layout: page.njk
+# What I made, newest first
+made:
+  - { when: Oct 2026, name: Findlings, what: AI turns odd little finds into stickers, url: "https://findlings.vercel.app/" }
+  - { when: Apr 2026, name: Parallel agents, what: several Claude Code agents on one codebase, url: /blog/git-worktrees-claude-code-parallel-workflow/ }
+  - { when: Aug 2025, name: Blog MCP server, what: lets Claude publish to this blog, url: /blog/building-a-blog-publisher-mcp-server-automate-your-content-workflow-with-claude/ }
+  - { when: Jul 2025, name: MailGlider, what: a library of email templates, url: "https://www.mailglider.com/" }
+  - { when: Mar 2025, name: logtohtml, what: a console for devices without one, url: "https://github.com/singhkunal2050/logtohtml" }
+  - { when: "2023", name: Freddy Copilot, what: an AI assistant inside VS Code, url: "https://marketplace.visualstudio.com/items?itemName=FreshworksMarketplace.freddy-copilot" }
 ---
-<canvas id="light" aria-hidden="true"></canvas>
-<div id="lamp" aria-hidden="true"></div>
-<div id="page">
+  <section class="intro">
+    <figure class="me"><img src="/img/home/photo.jpg" width="640" height="640" alt="Kunal Singh, smiling, in glasses"></figure>
+    <h1>Kunal Singh</h1>
+    <p class="hand blue">curious software engineer</p>
+    <p class="gap">I turn rough ideas into AI products, and make large web platforms safer and easier to ship.</p>
+    <p class="gap">Staff Software Engineer at Zendesk. Before that, the Web SDK at CleverTap, <mark>used by 3,000+ brands</mark>, and the developer platform at Freshworks.</p>
+  </section>
 
-<div id="hero">
-  {% include "lamp-nav.njk" %}
-  <div class="wrap top">
-    <div>
-      <p class="who"><b>Kunal Singh</b>, Staff Software Engineer at Zendesk</p>
-      <h1 data-t>I am a <em>Curious</em><br> Software Engineer</h1>
-      <p class="line">I turn rough ideas into AI products, and make large web platforms safer and easier to ship.</p>
-      <div class="go"><a class="btn p" data-s href="https://www.linkedin.com/in/singhkunal2050">Let’s Connect</a><a class="btn o" data-s href="/about">Who is Kunal?</a></div>
-      <div class="social"><a href="https://github.com/singhkunal2050">GitHub</a><a href="https://twitter.com/singhkunal2050">X</a><a href="https://codepen.io/singhkunal2050">CodePen</a><a href="https://instagram.com/singhkunal2050">Instagram</a></div>
+  <section>
+    <h2>Things I made</h2>
+    <ul>
+      {%- for m in made %}
+      <li><a href="{{ m.url }}"><time>{{ m.when }}</time><b>{{ m.name }}</b> <span>{{ m.what }}</span></a></li>
+      {%- endfor %}
+      <li><a class="blue" href="/projects">More about the projects</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Notes to self</h2>
+    <ul>
+      <li>Be a <del>pretentious expert</del> <ins>foolish learner.</ins></li>
+      <li>Start with a <del>perfect plan</del> <ins>ugly first draft.</ins></li>
+      <li>Know what <del>to build</del> <ins>not to build.</ins></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Things I wrote down</h2>
+    <ul>
+      {%- for post in collections.post | reverse %}{% if loop.index <= 5 %}
+      <li><a href="{{ post.url | url }}"><time>{{ post.data.date | postDate }}</time>{{ post.data.title }}</a></li>
+      {%- endif %}{% endfor %}
+      <li><a class="blue" href="/blogs">All {{ collections.post | length }} posts</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Off the clock</h2>
+    <div class="photos">
+      {%- for p in [['football','football'],['dukku','the cat'],['gym','gym'],['tech-talk','talks']] %}
+      <figure><img src="/img/home/{{ p[0] }}.jpg" width="480" height="600" loading="lazy" alt=""><figcaption class="hand">{{ p[1] }}</figcaption></figure>
+      {%- endfor %}
     </div>
-    <div class="pic"><img class="face" data-r src="/img/home/photo.jpg" width="640" height="640" alt="Kunal Singh, smiling, in glasses"></div>
-  </div>
-  <div id="notes" aria-hidden="true"><span style="left:40%;top:10.5%">you found one. curious too, then.</span><span style="left:62%;top:91%">ask me about the cat</span><span style="left:24%;top:94%">first paid website: 2018</span><span style="right:4%;top:80%">taught juniors to code while still a student</span></div>
-  {% include "lamp-cord.njk" %}
-</div>
-
-<main>
-<section id="work" class="wrap">
-  <h2 data-t>Selected <em>work</em></h2>
-  {%- for work in collections.work %}{% if work.data.spot == 'lead' %}
-  <article class="lead">
-    <video class="shot" data-s src="{{ work.data.video | url }}" poster="{{ work.data.image | url }}" width="960" height="510" muted loop playsinline preload="metadata" aria-label="{{ work.data.imageAlt }}"></video>
-    <div><p class="ctx">{{ work.data.context }}</p><h3><a href="{{ work.data.workUrl }}">{{ work.data.title }}</a></h3><p>{{ work.data.summary }}</p><a class="more" href="{{ work.data.workUrl }}">Try {{ work.data.title }}</a></div>
-  </article>
-  {%- endif %}{% endfor %}
-  <div class="duo">
-    {%- for work in collections.work %}{% if work.data.spot == 'stat' %}
-    <article><p class="ctx">{{ work.data.context }}</p><p class="stat" data-t>{{ work.data.stat }}</p><p>{{ work.data.summary }}</p><a class="more" href="{{ work.data.workUrl }}">See the SDK</a></article>
-    {%- endif %}{% endfor %}
-    {%- for work in collections.work %}{% if work.data.spot == 'feature' %}
-    <article><img class="shot" data-s src="{{ work.data.thumb | url }}" width="1100" height="584" loading="lazy" alt="{{ work.data.imageAlt }}"><h3><a href="{{ work.data.workUrl }}">{{ work.data.title }}</a></h3><p class="ctx">{{ work.data.context }}</p><p>{{ work.data.summary }}</p></article>
-    {%- endif %}{% endfor %}
-  </div>
-  <ul class="list">
-    {%- for work in collections.work | reverse %}{% if not work.data.spot %}
-    <li><a href="{{ work.data.workUrl }}"><b>{{ work.data.title }}</b><span>{{ work.data.summary or work.data.description }}</span></a></li>
-    {%- endif %}{% endfor %}
-  </ul>
-</section>
-
-<section id="how" class="wrap">
-  <h2 data-t>How I work <em>now</em></h2>
-  <div class="how">
-    <p>I run several Claude Code agents in parallel on one codebase, each on its own branch. I review and merge what they ship.</p>
-    <p>I also built an MCP server that lets Claude publish to this blog.</p>
-    <div><a class="more" href="/blog/git-worktrees-claude-code-parallel-workflow/">Read how I run the agents</a><a class="more" href="/blog/building-a-blog-publisher-mcp-server-automate-your-content-workflow-with-claude/">Build the MCP server</a></div>
-  </div>
-</section>
-
-<section id="writing" class="wrap">
-  <h2 data-t>Notes from the <em>work</em></h2>
-  {%- for pick in picks %}{% for post in collections.post %}{% if pick in post.url %}{% if pick == picks[0] %}
-  <a class="post" href="{{ post.url | url }}"><h3>{{ post.data.title }}</h3><p>{{ post.data.description }}</p></a>
-  <ul class="list">
-  {%- else %}
-    <li><a href="{{ post.url | url }}"><b>{{ post.data.title }}</b><span>{{ post.data.date | postDate }}</span></a></li>
-  {%- endif %}{% endif %}{% endfor %}{% endfor %}
-  </ul>
-  <a class="more" href="/blogs">Read all {{ collections.post | length }} posts</a>
-</section>
-
-<section id="path" class="wrap">
-  <h2 data-t>Experience</h2>
-  <ol class="jobs">
-    {%- for job in collections.experience | reverse %}{% if job.data.summary %}
-    <li><div><p>{{ job.data | formatDateRange }}</p><h3>{{ job.data.company }}</h3></div><div><p><b>{{ job.data.title }}</b></p><p>{{ job.data.summary }}</p></div></li>
-    {%- endif %}{% endfor %}
-  </ol>
-  <a class="more" href="/about">See earlier roles, from 2018</a>
-</section>
-</main>
-
-<section id="hello" class="wrap">
-  <p class="off">Away from the keyboard: football, the gym, tech talks and a cat.</p>
-  <div class="pins">
-    {%- for snap in collections['life-snapshots'] | sortByOrder %}{% if snap.data.onHome %}
-    <figure class="pin" style="--r:{% if loop.index is odd %}-2deg{% else %}2.5deg{% endif %}"><img data-s src="{{ snap.data.thumb | url }}" width="480" height="600" loading="lazy" alt="{{ snap.data.caption }}"></figure>
-    {%- endif %}{% endfor %}
-  </div>
-  <h2 data-t>Building something ambitious with <em>AI?</em></h2>
-  <div class="go"><a class="btn p" data-s href="https://www.linkedin.com/in/singhkunal2050">Let’s talk on LinkedIn</a></div>
-  <footer class="foot"><span>Made with ❤ using Eleventy</span><a href="https://github.com/singhkunal2050/singhkunal2050v2/issues/new">Found a bug? Tell me</a></footer>
-</section>
-
-</div>
+  </section>

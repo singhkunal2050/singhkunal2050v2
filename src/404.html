@@ -1,15 +1,12 @@
 ---
-title: "Oops 404! Not Found"
+title: Page not found, Kunal Singh
 permalink: 404.html
-layout: base.njk
+layout: page.njk
 eleventyExcludeFromCollections: true
 ---
-
-
-<main>
-<section style="min-height: 80vh; text-align: center;">
-    <h1 style=" font-size: 2rem; padding-bottom: 20px;" >{{ title }}</h1>
-    <img src="{{ '/img/404.gif' | url}}" alt="404 Not Found" style="width: 300px;padding-bottom: 20px;">
-    <p>That page does not exist, you can try the <a href="{{ '/' | url }}" style="color: #f07b3f; font-weight: bold;">home page</a></p>
+<section class="intro">
+  <figure class="me"><img src="/img/home/dukku.jpg" width="480" height="600" alt="Kunal’s cat, looking guilty"></figure>
+  <h1>This page is missing</h1>
+  <p class="hand blue">I suspect the cat</p>
+  <p class="gap">It may have moved, or it was never written. <a class="u" href="/">Start from the first page</a> <a class="u" href="/blogs/">See all posts</a></p>
 </section>
-</main>
