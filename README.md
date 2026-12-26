@@ -6,13 +6,17 @@ My personal site and blog, designed as a ruled notebook. Text sits on the printe
 
 **[Visit the site](https://singhkunal2050.dev)**
 
-![The homepage, with the yellow highlighter in use and handwritten notes in the margin](docs/home.png)
+<p align="center">
+  <img src="docs/then-and-now.png" width="640" alt="A notebook page with two versions of this site taped in: the dark 2021 homepage and the ruled notebook homepage from 2026, beside a cup of cartoon pens">
+</p>
 
 ## Things to try
 
 - **Borrow a pen.** The four pens on the homepage highlight, cross out, draw and erase. Highlight the right words and a note appears in the margin. There are six to find.
 - **Get lost.** Mistype an address and the 404 page suggests the closest page, then lets you draw a line to where you want to go.
 - **View source.** The [Taste](https://singhkunal2050.dev/taste/) page lists what I read, play and listen to.
+
+![The homepage, with the yellow highlighter in use and handwritten notes in the margin](docs/home.png)
 
 ![The 404 page: a line drawn from an X, past a sleeping cat, to a house marked home](docs/lost.png)
 
