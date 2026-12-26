@@ -94,6 +94,18 @@ module.exports = function(eleventyConfig) {
   // });
 
 
+  // Local preview only: show the 404 page for unknown addresses, as Netlify does,
+  // and do not copy clicks and scrolling between open tabs
+  eleventyConfig.setBrowserSyncConfig({
+    ghostMode: false,
+    callbacks: {
+      ready: (err, bs) => bs.addMiddleware("*", (req, res) => {
+        res.writeHead(404, { "Content-Type": "text/html; charset=UTF-8" });
+        res.end(require("fs").readFileSync("public/404.html"));
+      })
+    }
+  });
+
   eleventyConfig.addWatchTarget("./src/sass/");
   eleventyConfig.addPassthroughCopy("./src/css");
   eleventyConfig.addPassthroughCopy("./src/js");
