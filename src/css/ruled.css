@@ -54,6 +54,12 @@ h2 a:hover{color:var(--blue)}
 .post .gap ul,.post .gap ol{padding-left:24px}.post .gap ul{list-style:disc}.post li::marker{color:var(--red)}.post li p{margin:0}
 .post .gap a{color:var(--blue);display:inline;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}.post .gap a:after{display:none}
 .post img,.post video{display:block;max-width:100%;height:auto;margin:0 0 32px;background:#fff}
+/* pictures in posts are stuck in: white frame, a small tilt and a strip of tape */
+.post img{padding:8px;box-shadow:0 2px 10px #0000001f;transform:rotate(-.5deg)}
+.post p:nth-of-type(even) img{transform:rotate(.5deg)}
+.post p:has(>img:only-child){position:relative;width:fit-content}
+.post p>img:only-child{margin-bottom:0}
+.post p:has(>img:only-child):before{content:"";position:absolute;z-index:1;top:-13px;left:calc(50% - 44px);width:88px;height:25px;background:#ecdcaacc;box-shadow:0 1px 2px #00000014;transform:rotate(-2deg)}
 .post iframe{display:block;max-width:100%;border:0}
 .post .gap>hr{border:0;height:0;margin:0}
 .post blockquote{padding-left:20px;border-left:3px solid var(--blue)}.post blockquote p{margin:0}
